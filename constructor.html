@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Собрать торт — Винни-Пух (Уфа)</title>
+<meta name="description" content="Соберите индивидуальный торт за 3 шага: повод и гости, вкус и дизайн, проверка и заявка.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Индивидуальный торт</span>
+      <h1>Соберите свой торт</h1>
+      <p>Три шага. Слева схема меняется при выборе. Это макет, а не финальный вид торта.</p>
+    </div>
+
+    <div class="constructor-layout">
+      <div class="constructor-preview">
+        <div class="cake-scheme" id="scheme"></div>
+        <p class="scheme-note">Это макет-схема, а не финальный вид. Цвет, начинка и декор показаны примерно.</p>
+        <div class="info-card"><b>Ваш торт:</b> <span id="cSummary" style="color:var(--muted)">—</span></div>
+      </div>
+
+      <form id="cakeConstructorForm" novalidate>
+        <fieldset class="info-card cstep">
+          <div class="cstep-title"><span class="cstep-num">1</span> Повод, гости, дата</div>
+          <div class="cgrid cgrid--2">
+            <label class="field"><span>Повод</span><select name="occasion"><option>День рождения</option><option>Детский праздник</option><option>Свадьба</option><option>Корпоратив</option><option>Другое</option></select></label>
+            <label class="field"><span>Количество гостей</span><input type="number" id="cGuests" name="guests" min="1" placeholder="Например, 10"></label>
+          </div>
+          <p class="hint" id="weightHint"></p>
+          <div class="cgrid cgrid--2">
+            <label class="field"><span>Дата</span><input type="date" name="date"></label>
+            <label class="field"><span>Получение</span><select name="receive"><option>Доставка по Уфе</option><option>Самовывоз</option></select></label>
+          </div>
+          <label class="field"><span>Район или адрес</span><input name="address" placeholder="Район Уфы или адрес"></label>
+        </fieldset>
+
+        <fieldset class="info-card cstep">
+          <div class="cstep-title"><span class="cstep-num">2</span> Вкус и дизайн</div>
+
+          <div class="cgroup">
+            <div class="cgroup-title">Начинка</div>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="filling" value="ванильная" checked> ванильная</label>
+              <label class="chip"><input type="radio" name="filling" value="шоколадная"> шоколадная</label>
+              <label class="chip"><input type="radio" name="filling" value="ягодная"> ягодная</label>
+              <label class="chip"><input type="radio" name="filling" value="медовая"> медовая</label>
+              <label class="chip"><input type="radio" name="filling" value="фисташковая"> фисташковая</label>
+            </div>
+          </div>
+
+          <div class="cgroup">
+            <div class="cgroup-title">Покрытие</div>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="coat" value="гладкое" checked> гладкое</label>
+              <label class="chip"><input type="radio" name="coat" value="шоколадные подтёки"> шоколадные подтёки</label>
+              <label class="chip"><input type="radio" name="coat" value="кремовые волны"> кремовые волны</label>
+            </div>
+          </div>
+
+          <div class="cgroup">
+            <div class="cgroup-title">Цвет крема</div>
+            <div class="swatches">
+              <label class="swatch"><input type="radio" name="creamColor" value="#FFFFFF" checked><span style="background:#FFFFFF"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#F7E7CE"><span style="background:#F7E7CE"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#F2C4CE"><span style="background:#F2C4CE"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#D0456B"><span style="background:#D0456B"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#E9A24B"><span style="background:#E9A24B"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#F3C77A"><span style="background:#F3C77A"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#6B4226"><span style="background:#6B4226"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#BFD8B8"><span style="background:#BFD8B8"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#BBD3E8"><span style="background:#BBD3E8"></span></label>
+              <label class="swatch"><input type="radio" name="creamColor" value="#D8CCE4"><span style="background:#D8CCE4"></span></label>
+            </div>
+          </div>
+
+          <div class="cgroup">
+            <div class="cgroup-title">Декор</div>
+            <div class="chip-row">
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="свежие ягоды"><img src="icons/decor-berries.svg" alt=""> свежие ягоды</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="цветы"><img src="icons/decor-flowers.svg" alt=""> цветы</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="макарон"><img src="icons/decor-macaron.svg" alt=""> макарон</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="безе"><img src="icons/decor-meringue.svg" alt=""> безе</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="шоколадные капли"><img src="icons/decor-chocolate-drops.svg" alt=""> шоколадные капли</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="золотые акценты"><img src="icons/decor-gold.svg" alt=""> золотые акценты</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="снежинки"><img src="icons/decor-snowflakes.svg" alt=""> снежинки</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="топпер"><img src="icons/decor-topper.svg" alt=""> топпер</label>
+              <label class="chip chip--decor"><input type="checkbox" name="decor" value="свечи"><img src="icons/decor-candles.svg" alt=""> свечи</label>
+              <label class="chip"><input type="checkbox" name="decor" value="довериться кондитеру"> довериться кондитеру</label>
+            </div>
+          </div>
+
+          <label class="field"><span>Надпись</span><input name="inscription" maxlength="30" placeholder="до 30 символов"></label>
+          <label class="field"><span>Фото или эскиз</span><input type="file" name="photo" accept="image/*"></label>
+          <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="Аллергены, пожелания по дизайну…"></textarea></label>
+        </fieldset>
+
+        <fieldset class="info-card cstep">
+          <div class="cstep-title"><span class="cstep-num">3</span> Проверка и заявка</div>
+          <div class="cstep-note">
+            <p><b>Предварительная стоимость: от 1 900 ₽</b> <span style="color:var(--muted)">(зависит от начинки, веса и декора)</span></p>
+            <p>Это только заявка-макет. После отправки менеджер свяжется <b>в течение 2 часов в рабочее время</b> (9:00–21:00), согласует точную цену, состав и дату — <b>после согласования заказ будет оформлен</b>, и вы оплатите его картой.</p>
+          </div>
+          <div class="cgrid cgrid--2">
+            <label class="field"><span>Имя</span><input name="name" autocomplete="name"></label>
+            <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent"> Я соглашаюсь на обработку персональных данных и ознакомлен с <a href="offer.html">офертой</a> и <a href="privacy.html">политикой</a>.</label>
+          <p class="field-error" id="cError"></p>
+        </fieldset>
+
+        <div class="cstep-nav">
+          <button class="btn btn-ghost" type="button" id="cPrev">← Назад</button>
+          <button class="btn btn-primary" type="button" id="cNext">Далее →</button>
+          <button class="btn btn-primary btn-lg" type="submit" id="cSend">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+<script src="products.js"></script>
+<script src="site-chrome.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

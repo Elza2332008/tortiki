@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иконки декора — Винни Пух</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .ic-wrap{padding:36px 0 60px}
+  .ic-head{max-width:760px;margin-bottom:26px}
+  .ic-head h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0 8px}
+  .ic-head p{color:var(--muted);margin:0}
+  .ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+  .ic-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 6px 18px rgba(43,18,32,.06);transition:transform .18s,box-shadow .18s}
+  .ic-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .ic-item img{width:120px;height:120px;margin:0 auto 10px;display:block}
+  .ic-item b{display:block;font-size:.98rem;color:var(--ink)}
+  .ic-item small{display:inline-block;margin-top:6px;background:var(--beige);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .ic-actions{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="section ic-wrap">
+  <div class="container">
+    <div class="ic-head">
+      <span class="eyebrow">Декор</span>
+      <h1>Иконки декора</h1>
+      <p>Простые цветные иконки для конструктора торта. Каждая — отдельный файл в папке <b>icons/</b>.</p>
+    </div>
+
+    <div class="ic-grid">
+      <div class="ic-item"><img src="icons/decor-berries.svg" alt="Свежие ягоды — 5 штук"><b>Свежие ягоды</b><small>5 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-flowers.svg" alt="Цветы — 3 штуки"><b>Цветы</b><small>3 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-macaron.svg" alt="Макаронс — 3 штуки"><b>Макаронс</b><small>3 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-meringue.svg" alt="Безе — 5 штук"><b>Безе</b><small>5 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-chocolate-drops.svg" alt="Шоколадные капли — 7 штук"><b>Шоколадные капли</b><small>7 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-gold.svg" alt="Золотой акцент — 1 штука"><b>Золотые акценты</b><small>1 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-snowflakes.svg" alt="Снежинки — 4 штуки"><b>Снежинки</b><small>4 шт</small></div>
+      <div class="ic-item"><img src="icons/decor-topper.svg" alt="Топпер с подтёками"><b>Топпер</b><small>с подтёками</small></div>
+      <div class="ic-item"><img src="icons/decor-candles.svg" alt="Свечи — 3 штуки"><b>Свечи</b><small>3 шт</small></div>
+    </div>
+
+    <div class="ic-actions">
+      <a class="btn btn-primary" href="constructor.html">В конструктор</a>
+      <a class="btn btn-ghost" href="index.html">На главную</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+<script src="products.js"></script><script src="site-chrome.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка — Винни-Пух</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-body{background:#F4EFE8;min-height:100vh}
+.admin-login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.admin-login-card{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.admin-login-card h1{font-size:1.6rem;margin-bottom:6px}
+.admin-login-card p{color:var(--muted);margin:0 0 16px}
+.admin-hint{color:var(--muted);font-size:.85rem;margin-top:10px}
+.admin-app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.admin-login[hidden],.admin-app[hidden]{display:none}
+.admin-side{background:var(--cocoa);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.admin-side .logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:4px}
+.admin-side .logo span{display:block;font-family:var(--font);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+.admin-side nav{display:flex;flex-direction:column;gap:4px;margin-top:18px}
+.admin-side nav button{text-align:left;background:none;border:none;color:#EADFD2;padding:11px 12px;border-radius:10px;font-weight:600;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.admin-side nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.admin-side nav button.active{background:var(--caramel);color:#241611}
+.admin-side .side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.admin-side .side-bottom a,.admin-side .side-bottom button{color:#EADFD2;background:none;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;text-align:left}
+.admin-main{padding:28px 30px;min-width:0}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.admin-head h2{font-size:1.7rem}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.admin-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.admin-stat b{display:block;font-size:2rem;font-family:var(--font-display);color:var(--cocoa)}
+.admin-stat span{color:var(--muted);font-size:.9rem}
+.admin-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+.admin-panel h3{margin-bottom:12px;font-size:1.15rem}
+.admin-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.admin-product{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.admin-product .ph{aspect-ratio:4/3;background:#F3E8DB;overflow:hidden}
+.admin-product .ph img{width:100%;height:100%;object-fit:cover}
+.admin-product .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.admin-product .body b{font-size:1rem}
+.admin-product .meta{color:var(--muted);font-size:.85rem}
+.admin-product .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.admin-btn{border:none;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem}
+.admin-btn.primary{background:var(--berry);color:#fff}
+.admin-btn.primary:hover{background:var(--berry-dark)}
+.admin-btn.ghost{background:#fff;border:1px solid var(--line);color:var(--cocoa)}
+.admin-btn.ghost:hover{border-color:var(--cocoa)}
+.admin-btn.danger{background:#fff;border:1px solid #E7B7AC;color:#B42318}
+.admin-btn.danger:hover{background:#FDF0EE}
+.admin-btn.sm{padding:7px 11px;font-size:.82rem}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th,.admin-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
+.admin-table th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.admin-tag{display:inline-block;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:700}
+.admin-tag.green{background:#E8F3EC;border-color:#BFDFC9;color:#2F7D5B}
+.admin-tag.amber{background:#FBF0DD;border-color:#EAD3A8;color:#8a5a12}
+.admin-empty{color:var(--muted);padding:24px 0;text-align:center}
+.admin-modal{position:fixed;inset:0;background:rgba(20,16,12,.5);z-index:90;display:grid;place-items:center;padding:18px}
+.admin-modal[hidden]{display:none}
+.admin-modal-card{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:var(--shadow-lg)}
+.admin-modal-card h3{margin-bottom:14px}
+.admin-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-modal-card .field{margin-bottom:10px}
+.admin-modal-card label{font-weight:600;font-size:.9rem;display:block;margin-bottom:4px}
+.admin-modal-card input[type=text],.admin-modal-card input[type=number],.admin-modal-card input[type=url],.admin-modal-card select,.admin-modal-card textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+.admin-preview{width:120px;height:90px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#F3E8DB;margin-top:6px}
+.admin-file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9rem;margin:8px 0}
+.admin-check input{width:18px;height:18px;accent-color:var(--berry)}
+.admin-order{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.admin-order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.admin-order .top b{font-size:1rem}
+.admin-order .info{color:var(--muted);font-size:.9rem;line-height:1.5}
+.admin-order select{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:inherit;font-weight:600;background:#fff;color:var(--ink)}
+.admin-order .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.admin-note{background:#FBF0DD;border:1px solid #EAD3A8;border-radius:12px;padding:12px 14px;color:#6b4a10;font-size:.88rem;margin-bottom:18px}
+.admin-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cocoa);color:#fff;padding:12px 20px;border-radius:10px;z-index:120;opacity:0;pointer-events:none;transition:opacity .25s}
+.admin-toast.show{opacity:1}
+@media(max-width:860px){
+  .admin-app{grid-template-columns:1fr}
+  .admin-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .admin-side nav{flex-direction:row;flex-wrap:wrap;margin-top:0;width:100%}
+  .admin-side .side-bottom{flex-direction:row;margin-top:0;width:100%}
+  .admin-main{padding:20px 16px}
+  .admin-grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="admin-body">
+
+<div class="admin-login" id="login">
+  <form class="admin-login-card" id="loginForm">
+    <h1>Админка</h1>
+    <p>Кондитерская «Винни-Пух» · Уфа</p>
+    <div class="field"><label>Пароль</label><input type="password" id="adminPass" placeholder="admin" autocomplete="current-password" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-family:inherit;font-size:1rem"></div>
+    <p class="field-error" id="loginError"></p>
+    <button class="admin-btn primary" type="submit" style="width:100%;padding:12px">Войти</button>
+    <p class="admin-hint">Демо-пароль: <b>admin</b> (латиницей, регистр не важен). Если набрать в русской раскладке — тоже подойдёт. Для продакшена — авторизация на сервере.</p>
+  </form>
+</div>
+
+<div class="admin-app" id="app" hidden>
+  <aside class="admin-side">
+    <div class="logo">Винни-Пух <span>админ-панель</span></div>
+    <nav>
+      <button type="button" data-tab="dash" class="active">Обзор</button>
+      <button type="button" data-tab="products">Товары</button>
+      <button type="button" data-tab="orders">Заявки <span class="admin-tag" id="ordersBadge">0</span></button>
+      <button type="button" data-tab="settings">Настройки</button>
+    </nav>
+    <div class="side-bottom">
+      <a href="index.html" target="_blank">Открыть сайт ↗</a>
+      <button type="button" id="logout">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <section id="tab-dash">
+      <div class="admin-head"><h2>Обзор</h2></div>
+      <div class="admin-stats">
+        <div class="admin-stat"><b id="statProducts">0</b><span>Товаров в каталоге</span></div>
+        <div class="admin-stat"><b id="statOrders">0</b><span>Всего заявок</span></div>
+        <div class="admin-stat"><b id="statNew">0</b><span>Новых заявок</span></div>
+      </div>
+      <div class="admin-panel"><h3>Последние заявки</h3><div id="recentOrders"></div></div>
+    </section>
+
+    <section id="tab-products" hidden>
+      <div class="admin-head"><h2>Товары</h2><button class="admin-btn primary" id="addProduct" type="button">+ Добавить торт</button></div>
+      <div class="admin-products" id="productsList"></div>
+    </section>
+
+    <section id="tab-orders" hidden>
+      <div class="admin-head"><h2>Заявки</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-btn ghost" id="addTestOrder" type="button">Добавить тестовую</button><button class="admin-btn danger" id="clearOrders" type="button">Очистить все</button></div></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <div class="admin-head"><h2>Настройки</h2></div>
+      <div class="admin-panel">
+        <h3>Товары</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Вернуть стандартный каталог (ваши изменения товаров будут удалены).</p>
+        <button class="admin-btn ghost" id="resetProducts" type="button">Сбросить товары к стандартным</button>
+      </div>
+      <div class="admin-panel">
+        <h3>Резервная копия</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Скачайте файл с товарами и заявками или восстановите из него.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="admin-btn ghost" id="exportBtn" type="button">Скачать JSON</button>
+          <label class="admin-btn ghost" style="cursor:pointer">Загрузить JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="admin-modal" id="modal" hidden>
+  <form class="admin-modal-card" id="productForm">
+    <h3 id="modalTitle">Добавить торт</h3>
+    <input type="hidden" id="pId">
+    <div class="admin-grid2">
+      <div class="field"><label>Название</label><input type="text" id="pName" required></div>
+      <div class="field"><label>Категория</label><select id="pCat"></select></div>
+    </div>
+    <div class="admin-grid2">
+      <div class="field"><label>Цена, ₽</label><input type="number" id="pPrice" min="0" required></div>
+      <div class="field"><label>Вес</label><input type="text" id="pWeight" placeholder="1,5 кг"></div>
+    </div>
+    <div class="admin-grid2">
+      <div class="field"><label>Порций</label><input type="number" id="pPortions" min="1"></div>
+      <div class="field"><label>Начинка/вкус</label><input type="text" id="pFlavor" placeholder="шоколадный"></div>
+    </div>
+    <div class="field"><label>Короткое описание</label><textarea id="pDesc" rows="2"></textarea></div>
+    <div class="admin-grid2">
+      <div class="field"><label>Бейдж (необязательно)</label><input type="text" id="pBadge" placeholder="Хит"></div>
+      <div class="field"><label>Статус</label>
+        <label class="admin-check"><input type="checkbox" id="pAvailable"> В наличии (готовый — в корзину)</label>
+        <label class="admin-check"><input type="checkbox" id="pOnOrder"> Под заказ (ведёт к заявке)</label>
+      </div>
+    </div>
+    <div class="field"><label>Фото — ссылка (URL)</label><input type="url" id="pPhotoUrl" placeholder="https://…"></div>
+    <div class="field"><label>Фото — загрузить с устройства</label><div class="admin-file"><input type="file" id="pPhotoFile" accept="image/*"><img class="admin-preview" id="pPhotoPreview" alt="Превью"></div></div>
+    <div class="field"><label>Состав (через запятую)</label><input type="text" id="pIngredients"></div>
+    <div class="field"><label>Аллергены (через запятую)</label><input type="text" id="pAllergens"></div>
+    <p class="field-error" id="modalError"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="admin-btn ghost" type="button" id="modalCancel">Отмена</button>
+      <button class="admin-btn primary" type="submit">Сохранить</button>
+    </div>
+  </form>
+</div>
+
+<div class="admin-toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

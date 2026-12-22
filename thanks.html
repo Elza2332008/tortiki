@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка отправлена — Винни-Пух</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+<section class="section"><div class="container" style="max-width:640px;text-align:center">
+<h1>Заявка отправлена</h1>
+<p>Номер заявки: <b id="thanksOrder">—</b></p>
+<p>Спасибо! Кондитер свяжется с вами в течение двух часов в рабочее время и подтвердит дату и стоимость.</p>
+<p style="color:var(--cocoa-2)">Если нужен ответ быстрее — позвоните: +7 (347) 262-80-33.</p>
+<a class="btn btn-primary" href="catalog.html">В каталог</a>
+</div></section>
+<footer class="site-footer"></footer>
+<script src="products.js"></script><script src="site-chrome.js"></script><script src="app.js"></script>
+<script>
+try {
+  var _o = JSON.parse(localStorage.getItem("vinni-puh-orders-v1") || "[]");
+  if (_o.length) { var _el = document.getElementById("thanksOrder"); if (_el) _el.textContent = _o[0].id; }
+} catch (e) {}
+</script>
+</body>
+</html>

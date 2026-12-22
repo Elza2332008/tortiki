@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление заказа — Винни-Пух (Уфа)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="section">
+  <div class="container" style="max-width:640px">
+    <div class="section-head"><span class="eyebrow">Оформление</span><h1>Оформление заказа</h1></div>
+    <form id="checkoutForm" class="info-card" novalidate>
+      <h3 style="margin-bottom:12px">Ваш заказ</h3>
+      <ul id="coItems" style="padding-left:18px;color:var(--cocoa-2)"></ul>
+      <div style="display:flex;justify-content:space-between;font-size:1.2rem;margin:12px 0"><span>Итого</span><b id="coTotal">0 ₽</b></div>
+
+      <div class="grid order-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <label class="field"><span>Имя</span><input name="name" autocomplete="name"></label>
+        <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="field"><span>Получение</span><select name="receive"><option>Доставка по Уфе</option><option>Самовывоз</option></select></label>
+      <label class="field"><span>Адрес</span><input name="address" autocomplete="street-address"></label>
+      <div class="grid order-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <label class="field"><span>Дата</span><input type="date" name="date"></label>
+        <label class="field"><span>Интервал</span><select name="interval"><option>10:00–13:00</option><option>13:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></label>
+      </div>
+
+      <div class="info-card" style="background:var(--cream-2);border:none;margin-bottom:14px">
+        <b>Оплата</b> — онлайн банковской картой (полная сумма).
+      </div>
+
+      <p id="availCheck" style="display:none;color:var(--ok);font-weight:700"></p>
+      <label class="consent" style="margin:12px 0"><input type="checkbox" name="consent"> Я соглашаюсь на обработку персональных данных, ознакомлен с <a href="offer.html">офертой</a> и <a href="privacy.html">политикой</a>.</label>
+      <p class="field-error" id="coError"></p>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Оплатить картой</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+<script src="products.js"></script><script src="site-chrome.js"></script><script src="app.js"></script>
+</body>
+</html>

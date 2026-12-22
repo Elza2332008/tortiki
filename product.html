@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Торт — Винни-Пух</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="section">
+  <div class="container">
+    <p style="color:var(--cocoa-2)"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="crumb">Торт</span></p>
+    <div id="productRoot"></div>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+<div class="overlay" id="overlay" hidden></div>
+<div class="drawer" id="cartDrawer" aria-label="Корзина">
+  <div class="drawer-head"><h2>Корзина</h2><button class="icon-btn" id="cartClose"><svg style="width:18px;height:18px"><use href="#i-close"></use></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+<div class="cookie-bar" id="cookieBar" hidden><p style="margin:0;flex:1">Мы используем необходимые cookie. <a href="privacy.html">Подробнее</a></p><button class="btn btn-primary" id="cookieOk">Принять</button></div>
+
+<script src="products.js"></script>
+<script src="site-chrome.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

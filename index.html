@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Винни-Пух — торты на заказ и готовые торты в Уфе</title>
+<meta name="description" content="Кондитерская «Винни-Пух» в Уфе: торты на заказ, готовые торты, бенто. Соберите торт за 3 шага. Доставка по Уфе и самовывоз.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="https://winnipuhtort.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/78c/414_333_2/781l4phcutnfxrkieak62j5p13bb4qft.webp">
+    <source src="https://assets.mixkit.co/videos/50016/50016-720.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="eyebrow">Сеть кондитерских в Уфе</span>
+      <h1>Торты и сладости в Уфе</h1>
+      <p class="hero-lead">«Винни-Пух» — сеть кондитерских в Уфе. Классические рецепты и современные технологии, без вредных добавок, ручной декор. Торты на заказ, готовые торты и пирожные — 8 кондитерских по городу.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="constructor.html">Собрать торт</a>
+        <a class="btn btn-dark btn-lg" href="catalog.html">Купить готовый</a>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="catalog.html?today=1">Есть сегодня</a>
+      </div>
+      <div class="hero-marks">
+        <span><svg><use href="#i-check"></use></svg> Классические рецепты</span>
+        <span><svg><use href="#i-check"></use></svg> Без вредных добавок</span>
+        <span><svg><use href="#i-check"></use></svg> 8 кондитерских в Уфе</span>
+      </div>
+    </div>
+  </div>
+  <span class="hero-video-badge"><i></i> Украшаем торт вручную</span>
+</section>
+
+<section class="section section--tint" aria-label="Быстрые сценарии">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">По поводу</span>
+      <h2>Выберите повод</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <a class="scenario" href="constructor.html"><span class="ico"><img src="icons/occasion-birthday.svg" alt=""></span><b>День рождения</b></a>
+      <a class="scenario" href="constructor.html"><span class="ico"><img src="icons/occasion-kids.svg" alt=""></span><b>Детский праздник</b></a>
+      <a class="scenario" href="constructor.html"><span class="ico"><img src="icons/occasion-wedding.svg" alt=""></span><b>Свадьба</b></a>
+      <a class="scenario" href="constructor.html"><span class="ico"><img src="icons/occasion-corporate.svg" alt=""></span><b>Корпоратив</b></a>
+      <a class="scenario" href="constructor.html"><span class="ico"><img src="icons/occasion-bento.svg" alt=""></span><b>Бенто</b></a>
+      <a class="scenario" href="catalog.html?today=1"><span class="ico"><img src="icons/occasion-today.svg" alt=""></span><b>Есть сегодня</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Готовые торты">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">В наличии</span>
+      <h2>Готовые торты</h2>
+      <p>Свежие торты, которые можно забрать уже сегодня.</p>
+    </div>
+    <div class="grid grid-cards" id="featuredGrid"></div>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="catalog.html">Все торты</a></p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-label="Конструктор">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Индивидуальный торт</span>
+      <h2>Соберите торт за 3 шага</h2>
+      <p>Повод и гости → вкус и дизайн → проверка и заявка. Это схема пожеланий, а не финальный вид.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="info-card"><h3>1. Повод и гости</h3><p>Выберите повод, укажите число гостей — подскажем вес.</p></div>
+      <div class="info-card"><h3>2. Вкус и дизайн</h3><p>Начинка, покрытие, цвет, декор, надпись, фото или эскиз.</p></div>
+      <div class="info-card"><h3>3. Проверка и заявка</h3><p>Итоговая карточка заказа и отправка заявки кондитеру.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-primary btn-lg" href="constructor.html">Собрать торт</a></p>
+  </div>
+</section>
+
+<section class="section" aria-label="Как заказать">
+  <div class="container">
+    <div class="section-head"><h2>Как заказать</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="info-card"><h3>1. Выбор</h3><p>Торт или конструктор.</p></div>
+      <div class="info-card"><h3>2. Дата и получение</h3><p>Доставка или самовывоз, дата, интервал.</p></div>
+      <div class="info-card"><h3>3. Согласование</h3><p>Для индивидуального — кондитер подтверждает цену и срок.</p></div>
+      <div class="info-card"><h3>4. Оплата и доставка</h3><p>Оплата картой онлайн, доставка по Уфе.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Почему мы">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Почему мы</span><h2>Кондитерская, которой доверяют</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="info-card"><h3>Классические рецепты</h3><p>Проверенные рецепты и современные технологии производства.</p></div>
+      <div class="info-card"><h3>Без вредных добавок</h3><p>Обходимся без эмульгаторов и консервантов, где это возможно.</p></div>
+      <div class="info-card"><h3>Ручной декор</h3><p>Многие изделия украшаем вручную — с заботой о деталях.</p></div>
+      <div class="info-card"><h3>8 кондитерских в Уфе</h3><p>Забирайте заказ из ближайшего магазина или закажите доставку.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-label="Наши кондитерские">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">8 точек в Уфе</span>
+      <h2>Наши кондитерские</h2>
+      <p>Выберите ближайшую — заберите заказ или оформите доставку.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="info-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Винни-Пух</b><span class="stars">★ <b>4,9</b></span></div>
+        <p style="margin:8px 0 4px;font-weight:700">Бакалинская ул., 27</p>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">Ежедневно 10:00–22:00</p>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem">м. Хлебозавод № 5 · 223 м · 167 отзывов</p>
+      </div>
+      <div class="info-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Винни-Пух</b><span class="stars">★ <b>4,8</b></span></div>
+        <p style="margin:8px 0 4px;font-weight:700">ул. Менделеева, 205А</p>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">Ежедневно 10:00–21:00</p>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem">м. Трамплин · 96 м · 148 отзывов</p>
+      </div>
+      <div class="info-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Винни-Пух</b><span class="stars">★ <b>4,8</b></span></div>
+        <p style="margin:8px 0 4px;font-weight:700">ул. Юрия Гагарина, 34А</p>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">Ежедневно 09:00–21:00</p>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem">м. Улица Юрия Гагарина · 15 м · 167 отзывов</p>
+      </div>
+      <div class="info-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Винни-Пух</b><span class="stars">★ <b>4,9</b></span></div>
+        <p style="margin:8px 0 4px;font-weight:700">Первомайская ул., 50</p>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">Ежедневно 09:00–21:00</p>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem">м. Универмаг Первомайский · 105 м · 228 отзывов</p>
+      </div>
+    </div>
+    <div class="info-card" style="margin-top:20px;background:var(--cream)">
+      <b>Ещё точки:</b> ул. Ухтомского, 18 (10:00–20:00) · проспект Октября, 34 (10:00–22:00) · Бельская ул., 70 (09:00–21:00) · ул. Академика Королёва, 14к1 (09:00–21:00)
+    </div>
+    <p style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="contacts.html">Все адреса и карта</a></p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-label="Доставка">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Доставка по Уфе</span>
+      <h2>Доставка и самовывоз</h2>
+      <p>Полная сумма видна до оплаты. Самовывоз из любой из 8 кондитерских.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="info-card"><h3>Доставка по Уфе</h3><p>300 ₽</p></div>
+      <div class="info-card"><h3>Бесплатно</h3><p>При заказе от 3 000 ₽</p></div>
+      <div class="info-card"><h3>Самовывоз</h3><p>0 ₽ — 8 точек в Уфе</p></div>
+      <div class="info-card"><h3>Интервалы</h3><p>10–13, 13–15, 15–18, 18–21</p></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="delivery.html">Подробнее о доставке и оплате</a></p>
+  </div>
+</section>
+
+<section class="section" aria-label="Производство">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Продукция</span><h2>Наши торты</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="cake-frame"><img src="https://winnipuhtort.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/4d6/414_333_2/51a46cy0u6h0kcru10zq3p0i72ti6792.webp" alt="Торт «Арахисовый»" loading="lazy" onerror="this.classList.add('missing')"></div>
+      <div class="cake-frame"><img src="https://winnipuhtort.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/78c/414_333_2/781l4phcutnfxrkieak62j5p13bb4qft.webp" alt="Торт «Три шоколада»" loading="lazy" onerror="this.classList.add('missing')"></div>
+      <div class="cake-frame"><img src="https://winnipuhtort.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/47e/414_333_2/gj5bufsp3xlo3oxloqxbv29ufyblppgg.webp" alt="Торт «Малиновый»" loading="lazy" onerror="this.classList.add('missing')"></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="about.html">О нас</a></p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-label="Отзывы">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Нам доверяют</h2>
+      <p>Реальные отзывы о наших тортах.</p>
+    </div>
+    <div class="grid grid-cards" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<section class="section" aria-label="Частые вопросы">
+  <div class="container">
+    <div class="section-head"><h2>Частые вопросы</h2></div>
+    <div class="grid" style="max-width:720px;margin:auto">
+      <details class="info-card"><summary><b>За сколько заказывать торт?</b></summary><p>Готовый торт — сегодня. Индивидуальный — минимум за 24 часа, точный срок подтверждает кондитер.</p></details>
+      <details class="info-card"><summary><b>Как оплатить?</b></summary><p>Онлайн банковской картой. Индивидуальный торт оплачивается после согласования с кондитером.</p></details>
+      <details class="info-card"><summary><b>Как изменить или вернуть заказ?</b></summary><p>Напишите или позвоните — подскажем по изменению, отмене и возврату.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Контакты">
+  <div class="container">
+    <div class="grid contact-layout" style="grid-template-columns:1fr 1.2fr;gap:28px;align-items:start">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2 style="margin-bottom:14px">Мы в Уфе</h2>
+        <p style="color:var(--muted)">Телефон: <a href="tel:+73472628033" style="color:var(--cocoa);font-weight:700">+7 (347) 262-80-33</a></p>
+        <p style="color:var(--muted)">Режим: ежедневно 9:00–21:00</p>
+        <p style="color:var(--muted)">Самовывоз из кондитерской.</p>
+        <div class="hero-actions" style="margin-top:16px"><a class="btn btn-primary" href="contacts.html">Все контакты</a></div>
+      </div>
+      <div class="map" style="border-radius:16px;overflow:hidden;border:1px solid var(--line)">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=55.9720%2C54.7388&z=12&pt=55.9720,54.7388" width="100%" height="320" style="border:0;display:block" title="Карта Уфы" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<div class="drawer" id="cartDrawer" aria-label="Корзина">
+  <div class="drawer-head"><h2>Корзина</h2><button class="icon-btn" id="cartClose" aria-label="Закрыть"><svg style="width:18px;height:18px"><use href="#i-close"></use></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+<div class="cookie-bar" id="cookieBar" hidden>
+  <p style="margin:0;flex:1">Мы используем необходимые файлы cookie. <a href="privacy.html" style="color:var(--caramel-dark)">Подробнее</a></p>
+  <button class="btn btn-primary" id="cookieOk">Принять</button>
+</div>
+
+<script src="products.js"></script>
+<script src="site-chrome.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

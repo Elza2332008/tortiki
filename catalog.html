@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог тортов — Винни-Пух (Уфа)</title>
+<meta name="description" content="Каталог тортов в Уфе: классические, бенто, детские, свадебные, без глютена.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"></header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Каталог</span>
+      <h1>Торты</h1>
+      <p>Выберите готовый торт или соберите свой в конструкторе.</p>
+    </div>
+
+    <div class="chip-row" id="catChips" style="justify-content:center;margin-bottom:16px"></div>
+
+    <div class="filters-mobile">
+      <button class="btn btn-ghost filters-toggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersPanel">Фильтры</button>
+    </div>
+
+    <div class="filters-panel" id="filtersPanel" hidden>
+      <label class="field filter-item"><span>Цена</span>
+        <select id="fPrice"><option value="all">Любая</option><option value="0-2000">до 2 000 ₽</option><option value="2000-3000">2 000–3 000 ₽</option><option value="3000+">от 3 000 ₽</option></select>
+      </label>
+      <label class="field filter-item"><span>Вес</span>
+        <select id="fWeight"><option value="all">Любой</option><option value="lt1">до 1 кг</option><option value="1-1.5">1–1,5 кг</option><option value="gt1.5">больше 1,5 кг</option></select>
+      </label>
+      <label class="field filter-item"><span>Наличие</span>
+        <select id="fType"><option value="all">Все</option><option value="available">В наличии</option><option value="order">Под заказ</option></select>
+      </label>
+      <label class="field filter-item"><span>Сортировка</span>
+        <select id="fSort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
+      </label>
+      <label class="chip"><input type="checkbox" id="fToday"> Есть сегодня</label>
+      <label class="chip"><input type="checkbox" id="fGluten"> Без глютена</label>
+    </div>
+
+    <div class="grid grid-cards" id="catalogGrid"></div>
+    <p id="emptyState" hidden style="text-align:center;color:var(--cocoa-2)">Ничего не найдено.</p>
+
+    <div class="section-head" style="margin-top:48px">
+      <h2>Не нашли нужный торт?</h2>
+      <p>Соберите свой в конструкторе.</p>
+      <a class="btn btn-primary btn-lg" style="margin-top:12px" href="constructor.html">Собрать торт</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<div class="drawer" id="cartDrawer" aria-label="Корзина">
+  <div class="drawer-head"><h2>Корзина</h2><button class="icon-btn" id="cartClose"><svg style="width:18px;height:18px"><use href="#i-close"></use></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+<div class="cookie-bar" id="cookieBar" hidden><p style="margin:0;flex:1">Мы используем необходимые cookie. <a href="privacy.html">Подробнее</a></p><button class="btn btn-primary" id="cookieOk">Принять</button></div>
+
+<script src="products.js"></script>
+<script src="site-chrome.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
