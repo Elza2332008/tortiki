@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Открытка">
+  <rect x="18" y="28" width="60" height="42" rx="9" fill="#FFF4E6" stroke="#E78FB3" stroke-width="3"/>
+  <path d="M18 36l30 22 30-22" fill="none" stroke="#E78FB3" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="48" cy="53" r="10" fill="#F2A7C3"/>
+  <path d="M48 49c-2-3-6-1.5-6 1 0 3 6 6 6 6s6-3 6-6c0-2.5-4-4-6-1z" fill="#fff"/>
+</svg>

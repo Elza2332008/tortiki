@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Свечи — 3 штуки">
+  <!-- свеча 1: розовая -->
+  <g transform="translate(25,0)">
+    <rect x="-5.5" y="44" width="11" height="34" rx="5.5" fill="#F2A7C3"/>
+    <path d="M-5 52h10M-5 62h10M-5 72h10" stroke="#fff" stroke-width="2" opacity=".55"/>
+    <rect x="-1" y="37" width="2" height="7" fill="#7A5A4A"/>
+    <path d="M0 20C7 29 6 37 0 37C-6 37 -7 29 0 20Z" fill="#F2B134"/>
+    <path d="M0 27C3.2 31 3 35 0 35C-3 35 -3.2 31 0 27Z" fill="#FFE08A"/>
+  </g>
+  <!-- свеча 2: мятная, выше -->
+  <g transform="translate(48,0)">
+    <rect x="-5.5" y="36" width="11" height="42" rx="5.5" fill="#A8D8C2"/>
+    <path d="M-5 44h10M-5 54h10M-5 64h10" stroke="#fff" stroke-width="2" opacity=".55"/>
+    <rect x="-1" y="29" width="2" height="7" fill="#7A5A4A"/>
+    <path d="M0 12C7 21 6 29 0 29C-6 29 -7 21 0 12Z" fill="#F2B134"/>
+    <path d="M0 19C3.2 23 3 27 0 27C-3 27 -3.2 23 0 19Z" fill="#FFE08A"/>
+  </g>
+  <!-- свеча 3: кремовая -->
+  <g transform="translate(71,0)">
+    <rect x="-5.5" y="48" width="11" height="30" rx="5.5" fill="#F3D9A6"/>
+    <path d="M-5 56h10M-5 66h10" stroke="#fff" stroke-width="2" opacity=".6"/>
+    <rect x="-1" y="41" width="2" height="7" fill="#7A5A4A"/>
+    <path d="M0 24C7 33 6 41 0 41C-6 41 -7 33 0 24Z" fill="#F2B134"/>
+    <path d="M0 31C3.2 35 3 39 0 39C-3 39 -3.2 35 0 31Z" fill="#FFE08A"/>
+  </g>
+</svg>

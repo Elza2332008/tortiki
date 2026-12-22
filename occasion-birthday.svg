@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="День рождения">
+  <rect x="20" y="54" width="56" height="26" rx="9" fill="#F2A7C3"/>
+  <rect x="20" y="54" width="56" height="10" rx="5" fill="#FFF4E6"/>
+  <path d="M20 64h56" stroke="#E78FB3" stroke-width="2" opacity=".5"/>
+  <rect x="43" y="32" width="9" height="22" rx="4.5" fill="#F3D9A6"/>
+  <rect x="28" y="37" width="8" height="17" rx="4" fill="#A8D8C2"/>
+  <rect x="60" y="37" width="8" height="17" rx="4" fill="#D9C2F0"/>
+  <path d="M47.5 18C52 24 51 30 47.5 30C44 30 43 24 47.5 18Z" fill="#F2B134"/>
+  <path d="M32 23C36 29 35 35 32 35C29 35 28 29 32 23Z" fill="#F2B134"/>
+  <path d="M64 23C68 29 67 35 64 35C61 35 60 29 64 23Z" fill="#F2B134"/>
+</svg>

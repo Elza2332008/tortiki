@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Топпер с подтёками">
+  <!-- торт -->
+  <rect x="16" y="46" width="64" height="36" rx="12" fill="#F7E3C8"/>
+  <rect x="16" y="46" width="64" height="10" fill="#EED3AE" opacity=".8"/>
+  <!-- глазурь -->
+  <rect x="14" y="34" width="68" height="16" rx="8" fill="#5A3324"/>
+  <ellipse cx="34" cy="40" rx="9" ry="2.2" fill="#8A5A3E" opacity=".7"/>
+  <!-- подтёки -->
+  <path d="M24 46v9a4 4 0 0 0 8 0v-9z" fill="#5A3324"/>
+  <path d="M37 46v15a4.5 4.5 0 0 0 9 0V46z" fill="#5A3324"/>
+  <path d="M55 46v11a4 4 0 0 0 8 0V46z" fill="#5A3324"/>
+  <path d="M70 46v8a3.5 3.5 0 0 0 7 0v-8z" fill="#5A3324"/>
+  <!-- топпер -->
+  <rect x="46" y="8" width="4" height="30" rx="2" fill="#C98B5A"/>
+  <path d="M50 8L74 16L50 24Z" fill="#B0186B"/>
+  <path d="M50 11.5L66 16L50 20.5Z" fill="#D64C97" opacity=".6"/>
+</svg>

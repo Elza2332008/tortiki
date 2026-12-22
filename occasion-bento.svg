@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Бенто">
+  <ellipse cx="48" cy="78" rx="32" ry="6" fill="#EADFD5"/>
+  <rect x="22" y="46" width="52" height="30" rx="11" fill="#F7E3C8"/>
+  <rect x="22" y="46" width="52" height="11" rx="5.5" fill="#FFF4E6"/>
+  <rect x="22" y="58" width="52" height="6" fill="#E78FB3" opacity=".55"/>
+  <circle cx="36" cy="45" r="5.5" fill="#D83B5C"/>
+  <circle cx="47" cy="41" r="5" fill="#5E83C8"/>
+  <circle cx="58" cy="45" r="5" fill="#D83B5C"/>
+  <path d="M60 38c2-5 8-4 7 1" stroke="#5FA35F" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
